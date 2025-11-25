@@ -1,0 +1,65 @@
+
+# %%
+#This is a Pick your own adventure game!!
+#System command to control the if statements
+import sys
+print("Pick your own adventure!")
+# establishing health number
+health = 100
+if health <= 0:
+    sys.exit()
+#Asking whether they would like to start or not
+user_response = input("Please type start to continue: ")
+#check if the input is NOT equal first
+if user_response != "start":
+    print("Goodbye, exiting program")
+    sys.exit()
+#exit the program if the user does not say "start"
+print("You have chose to continue! Choose wisely!")
+print("Every decision will effect your health!")
+#begin if the user does input start
+print("First, you come to a crossroads, do you choose left or right?")
+#user makes choice
+crossroad = input("left or right?")
+#if the user chooses left...
+if crossroad == "left":
+    print("You stumble across a circle of rocks")
+#ask the user if they choose to stand in the middle
+    circle= input("Do you stand in the middle? (yes or no):")
+    if circle=="no":
+        print=("Good choice, you survive")
+    if circle=="yes":
+        print("Bad choice, you lose 10 health")
+        health = (health-10)
+        
+    
+if crossroad == "right":
+    print("Bad choice, you fell into a hole. -10 health")
+    health = (health-10)
+
+print("You find 2 items, but you only have room for one item in your backpack")
+item = input("flashlight or matches?")
+print("You chose " + item + " ,this might affect you later")
+print("As you go on, you meet a wizard. He tells you to come with him.")
+wizard = input("Do you? (yes or no)")
+if wizard == "yes":
+    print("You are trapped in his tower, you must use an item to escape!")
+    if item == "flashlight":
+        print("Oh no, your flashlight flickered and he caught you! -30 health")
+        health = (health-30)
+    if item == "matches":
+        print("You found your way out, but he almost caught you! -10 health")
+        health = (health-10)
+if wizard == "no":
+    print("You made a good choice. Stranger danger!")
+    
+print("You start to become hungry, and look for food to eat.")
+print("You come across some berries on a bush, is it a good idea to eat them?")
+berries = input("yes or no?")
+if berries == "yes":
+    print("You really ate the random berries? -30 health")
+    health = (health-20)
+if berries == "no":
+    print("Good choice, but you're still hungry, -10 health")
+    health = (health-10)
+print("Thank you for playing!")
